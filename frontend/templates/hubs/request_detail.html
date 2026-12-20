@@ -1,0 +1,55 @@
+{% extends 'dashboard_base.html' %}
+{% block title %}Request #{{ pickup.request_id }}{% endblock %}
+{% block content %}
+<a href="{% url 'hubs:requests' %}" class="back-link">← All requests</a>
+<section class="welcome-section">
+    <div><p class="section-label">{{ pickup.get_request_type_display|upper }} REQUEST</p>
+        <h1>Request #{{ pickup.request_id }}</h1>
+        <p class="welcome-text">From {{ pickup.customer.user.full_name }} on {{ pickup.created_at|date:"d M Y, h:i A" }}</p></div>
+    <span class="badge badge-{{ pickup.request_status|lower }}">{{ pickup.get_request_status_display }}</span>
+</section>
+
+<div class="stack">
+{% if can_decide or can_assign or can_reassign or can_verify %}
+<div class="requests-card">
+    <div class="card-heading"><h2>Your action</h2></div>
+    <div class="action-bar">
+    {% if can_decide %}
+        <div class="action-box"><h3>Approve</h3>
+            <p class="muted" style="margin-bottom:10px">A collector is picked automatically (Round-Robin).</p>
+            <form method="post" action="{% url 'hubs:request_approve' pickup.request_id %}">{% csrf_token %}
+                <button class="btn btn-success">✓ Approve request</button></form></div>
+        <div class="action-box"><h3>Reject</h3>
+            <form method="post" action="{% url 'hubs:request_reject' pickup.request_id %}">{% csrf_token %}
+                <input type="text" name="reason" placeholder="Reason shown to the customer" maxlength="255" required>
+                <button class="btn btn-danger">✕ Reject request</button></form></div>
+    {% endif %}
+    {% if can_assign %}
+        <div class="action-box"><h3>No collector yet</h3>
+            <p class="muted" style="margin-bottom:10px">Nobody was available when you approved. Mark a collector Available, then assign.</p>
+            <form method="post" action="{% url 'hubs:request_assign' pickup.request_id %}">{% csrf_token %}
+                <button class="btn btn-primary">Assign automatically</button></form></div>
+    {% endif %}
+    {% if can_reassign %}
+        <div class="action-box"><h3>Reassign collector</h3>
+            <p class="muted" style="margin-bottom:10px">Currently with <strong>{{ assignment.collector.user.full_name }}</strong>{% if assignment.collector.availability_status == 'UNAVAILABLE' %} <span class="badge badge-unavailable">Unavailable</span>{% endif %}.</p>
+            {% if available_collectors %}
+            <form method="post" action="{% url 'hubs:request_reassign' pickup.request_id %}">{% csrf_token %}
+                <select name="collector" required><option value="">Choose a collector</option>
+                    {% for c in available_collectors %}<option value="{{ c.pk }}">{{ c.user.full_name }} ({{ c.vehicle_no }})</option>{% endfor %}</select>
+                <button class="btn btn-warn">Reassign</button></form>
+            {% else %}<p class="muted">No other collector is available right now.</p>{% endif %}</div>
+    {% endif %}
+    {% if can_verify %}
+        <div class="action-box"><h3>Verify and complete</h3>
+            <p class="muted" style="margin-bottom:10px">Check the scrap and weights below. Completing adds the weight to your inventory.</p>
+            <form method="post" action="{% url 'hubs:request_verify' pickup.request_id %}">{% csrf_token %}
+                <input type="text" name="remarks" placeholder="Remarks (optional)" maxlength="200">
+                <button class="btn btn-success">✓ Verified, mark completed</button></form></div>
+    {% endif %}
+    </div>
+</div>
+{% endif %}
+{% include 'ops/_request_body.html' %}
+</div>
+{% endblock %}

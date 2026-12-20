@@ -1,0 +1,16 @@
+{% extends 'dashboard_base.html' %}
+{% block title %}{% if material %}Edit{% else %}Add{% endif %} material{% endblock %}
+{% block content %}
+<a href="{% url 'adminpanel:materials' %}" class="back-link">← Materials</a>
+<section class="welcome-section"><div><p class="section-label">MATERIALS & RATES</p><h1>{% if material %}Edit {{ material.material_name }}{% else %}Add a material{% endif %}</h1>
+    <p class="welcome-text">Changing a rate applies from today. Requests already made keep the rate they were made with.</p></div></section>
+<div class="requests-card form-narrow"><form method="post">{% csrf_token %}
+    <div class="field"><label>Material name</label><input name="material_name" value="{% if post %}{{ post.material_name }}{% else %}{{ material.material_name }}{% endif %}" maxlength="100" required></div>
+    <div class="field" style="margin-top:14px"><label>Description (optional)</label><input name="description" value="{% if post %}{{ post.description }}{% else %}{{ material.description|default:'' }}{% endif %}"></div>
+    <div class="field-grid" style="grid-template-columns:1fr 1fr;margin-top:14px">
+        <div class="field"><label>Market reference rate (₹/kg)</label><input type="number" step="0.01" min="0.01" name="market_rate" value="{% if post %}{{ post.market_rate }}{% elif rate %}{{ rate.market_rate }}{% endif %}" required></div>
+        <div class="field"><label>Company buying rate (₹/kg)</label><input type="number" step="0.01" min="0.01" name="company_buying_rate" value="{% if post %}{{ post.company_buying_rate }}{% elif rate %}{{ rate.company_buying_rate }}{% endif %}" required></div></div>
+    <p class="help-note">The buying rate is what customers are paid per kg, so it should not be higher than the market rate.</p>
+    <div style="margin-top:18px"><button class="btn btn-primary">Save material</button> <a class="btn btn-light" href="{% url 'adminpanel:materials' %}">Cancel</a></div>
+</form></div>
+{% endblock %}

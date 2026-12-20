@@ -1,0 +1,15 @@
+{% extends 'dashboard_base.html' %}
+{% block title %}Monitor Requests{% endblock %}
+{% block content %}
+<section class="welcome-section"><div><p class="section-label">MONITORING</p><h1>All pickup requests</h1>
+    <p class="welcome-text">Every request across every hub, with its current status.</p></div></section>
+<form class="toolbar" method="get">
+    <select name="status"><option value="">All statuses</option>{% for code, label in statuses %}<option value="{{ code }}" {% if code == f_status %}selected{% endif %}>{{ label }}</option>{% endfor %}</select>
+    <select name="hub"><option value="">All hubs</option>{% for h in hubs %}<option value="{{ h.hub_id }}" {% if h.hub_id|stringformat:"s" == f_hub %}selected{% endif %}>{{ h.hub_name }}</option>{% endfor %}</select>
+    <select name="type"><option value="">Sell and Donate</option>{% for code, label in types %}<option value="{{ code }}" {% if code == f_type %}selected{% endif %}>{{ label }}</option>{% endfor %}</select>
+    <button class="btn btn-light btn-small">Filter</button><a href="{% url 'adminpanel:requests' %}" class="muted">Clear</a></form>
+<div class="requests-card">
+    {% if requests %}{% include 'ops/_request_table.html' with link_url='adminpanel:request_detail' show_customer=True show_hub=True %}
+    {% else %}<div class="empty-state"><p>No requests match.</p></div>{% endif %}
+</div>
+{% endblock %}

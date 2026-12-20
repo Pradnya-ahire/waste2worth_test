@@ -1,0 +1,15 @@
+{% extends 'dashboard_base.html' %}
+{% block title %}Inventory{% endblock %}
+{% block content %}
+<section class="welcome-section"><div><p class="section-label">INVENTORY</p><h1>Scrap in stock</h1>
+    <p class="welcome-text">Stock goes up automatically when you verify and complete a request.</p></div>
+    <div class="mini-stat"><div><small>Total stock</small><strong>{{ total|floatformat:2 }} kg</strong></div></div></section>
+<div class="requests-card">
+    {% if rows %}
+    <div class="table-container"><table class="data-table">
+        <thead><tr><th>Material</th><th class="num">Quantity</th><th>Last updated</th></tr></thead><tbody>
+        {% for r in rows %}<tr><td><strong>{{ r.material.material_name }}</strong></td><td class="num">{{ r.quantity|floatformat:2 }} kg</td><td>{{ r.last_updated|date:"d M Y, h:i A" }}</td></tr>{% endfor %}
+        </tbody></table></div>
+    {% else %}<div class="empty-state"><p>No stock yet. It appears after the first completed request.</p></div>{% endif %}
+</div>
+{% endblock %}

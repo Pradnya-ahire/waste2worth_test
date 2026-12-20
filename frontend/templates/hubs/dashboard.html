@@ -1,0 +1,39 @@
+{% extends 'dashboard_base.html' %}
+{% block title %}Hub Dashboard{% endblock %}
+{% block location %}{{ hub.area }} - {{ hub.pin_code }}{% endblock %}
+
+{% block content %}
+<section class="welcome-section">
+    <div>
+        <p class="section-label">COLLECTION HUB DASHBOARD</p>
+        <h1>{{ hub.hub_name }} <span>✦</span></h1>
+        <p class="welcome-text">{{ hub.address }}, {{ hub.area }}. Approve pickups, balance your collectors and keep stock up to date.</p>
+    </div>
+    <a href="{% url 'hubs:requests' %}" class="new-request-btn">Review requests →</a>
+</section>
+
+<section class="stats-container four">
+    <div class="stat-card"><div class="stat-top"><p>New requests</p><span class="stat-icon orange">⏳</span></div>
+        <h2>{{ counts.new }}</h2><p class="stat-description">Waiting for your decision</p></div>
+    <div class="stat-card"><div class="stat-top"><p>In progress</p><span class="stat-icon blue">🚚</span></div>
+        <h2>{{ counts.active }}</h2><p class="stat-description">Approved, on the way or collected</p></div>
+    <div class="stat-card"><div class="stat-top"><p>To verify</p><span class="stat-icon orange">⚖</span></div>
+        <h2>{{ counts.verify }}</h2><p class="stat-description">Scrap submitted by collectors</p></div>
+    <div class="stat-card"><div class="stat-top"><p>Completed</p><span class="stat-icon green">✓</span></div>
+        <h2>{{ counts.done }}</h2><p class="stat-description">Verified and in stock</p></div>
+</section>
+<section class="stats-container">
+    <div class="stat-card"><div class="stat-top"><p>Collectors available</p><span class="stat-icon green">🚚</span></div>
+        <h2>{{ collector_available }} / {{ collector_total }}</h2><p class="stat-description"><a href="{% url 'hubs:collectors' %}">Manage availability</a></p></div>
+    <div class="stat-card"><div class="stat-top"><p>Collector requests</p><span class="stat-icon orange">✉</span></div>
+        <h2>{{ pending_collectors }}</h2><p class="stat-description"><a href="{% url 'hubs:associations' %}">Waiting for your approval</a></p></div>
+    <div class="stat-card"><div class="stat-top"><p>Scrap in stock</p><span class="stat-icon blue">▤</span></div>
+        <h2>{{ stock_total|floatformat:2 }} kg</h2><p class="stat-description"><a href="{% url 'hubs:inventory' %}">View inventory</a></p></div>
+</section>
+
+<div class="requests-card">
+    <div class="card-heading"><div><h2>Latest requests</h2></div><a href="{% url 'hubs:requests' %}?tab=all" class="btn btn-light btn-small">View all</a></div>
+    {% if recent %}{% include 'ops/_request_table.html' with requests=recent link_url='hubs:request_detail' show_customer=True %}
+    {% else %}<div class="empty-state"><p>No customer has sent a request to your hub yet.</p></div>{% endif %}
+</div>
+{% endblock %}

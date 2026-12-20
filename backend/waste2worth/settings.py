@@ -53,6 +53,9 @@ INSTALLED_APPS = [
     
     'catalog',          # shared reference data: scrap materials and rates
     'customers',        # Module 2: customer pickup requests
+    'hubs',             # Module 3: collection hub (requests, Round-Robin, inventory)
+    'collectors',       # Module 4: scrap collector (pickups, weights, cash payment)
+    'adminpanel',       # Module 5: admin (hub approval, users, materials, monitoring)
 
 ]
 

@@ -1,0 +1,23 @@
+{% extends 'dashboard_base.html' %}
+{% block title %}Collector Dashboard{% endblock %}
+{% block location %}{% if hub %}{{ hub.hub_name }} - {{ hub.area }}{% else %}Pune, Maharashtra{% endif %}{% endblock %}
+{% block content %}
+<section class="welcome-section">
+    <div><p class="section-label">SCRAP COLLECTOR DASHBOARD</p>
+        <h1>Welcome, {{ user.first_name }}! <span>✦</span></h1>
+        <p class="welcome-text">Hub: <strong>{{ hub.hub_name|default:"-" }}</strong> · Vehicle {{ collector.vehicle_no }} ·
+            <span class="badge badge-{{ collector.availability_status|lower }}">{{ collector.get_availability_status_display }}</span></p></div>
+    <a href="{% url 'collectors:pickups' %}" class="new-request-btn">My pickups →</a>
+</section>
+<section class="stats-container four">
+    <div class="stat-card"><div class="stat-top"><p>To collect</p><span class="stat-icon orange">⏳</span></div><h2>{{ todo }}</h2><p class="stat-description">Assigned, not started</p></div>
+    <div class="stat-card"><div class="stat-top"><p>On the way</p><span class="stat-icon blue">🚚</span></div><h2>{{ on_the_way }}</h2><p class="stat-description">Heading to customers</p></div>
+    <div class="stat-card"><div class="stat-top"><p>To submit</p><span class="stat-icon orange">📦</span></div><h2>{{ to_submit }}</h2><p class="stat-description">Collected, hand to hub</p></div>
+    <div class="stat-card"><div class="stat-top"><p>Completed</p><span class="stat-icon green">✓</span></div><h2>{{ completed }}</h2><p class="stat-description">Verified by the hub</p></div>
+</section>
+<div class="requests-card">
+    <div class="card-heading"><div><h2>Up next</h2><p class="muted">Your open pickups, earliest first.</p></div></div>
+    {% if next_up %}{% include 'ops/_request_table.html' with requests=next_up link_url='collectors:pickup_detail' show_customer=True %}
+    {% else %}<div class="empty-state"><p>No open pickups. The hub will assign new ones to you.</p></div>{% endif %}
+</div>
+{% endblock %}

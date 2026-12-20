@@ -1,0 +1,18 @@
+{% extends 'dashboard_base.html' %}
+{% block title %}Materials & Rates{% endblock %}
+{% block content %}
+<section class="welcome-section"><div><p class="section-label">MATERIALS & RATES</p><h1>Scrap materials</h1>
+    <p class="welcome-text">The company buying rate is shared by every approved hub and used for the final selling amount.</p></div>
+    <a href="{% url 'adminpanel:material_new' %}" class="new-request-btn">+ Add material</a></section>
+<div class="requests-card">
+    {% if rows %}<div class="table-container"><table class="data-table">
+        <thead><tr><th>Material</th><th>Description</th><th class="num">Market rate</th><th class="num">Company buying rate</th><th>Effective from</th><th></th></tr></thead><tbody>
+        {% for m, rate in rows %}<tr><td><strong>{{ m.material_name }}</strong></td><td class="muted">{{ m.description|default:"-" }}</td>
+            {% if rate %}<td class="num">₹{{ rate.market_rate|floatformat:2 }}/kg</td><td class="num"><span class="money">₹{{ rate.company_buying_rate|floatformat:2 }}/kg</span></td><td>{{ rate.effective_from|date:"d M Y" }}</td>
+            {% else %}<td class="num muted" colspan="3">No rate set</td>{% endif %}
+            <td><div class="row-actions"><a class="btn btn-light btn-small" href="{% url 'adminpanel:material_edit' m.pk %}">Edit</a>
+                <form class="inline-form" method="post" action="{% url 'adminpanel:material_delete' m.pk %}" onsubmit="return confirm('Remove {{ m.material_name|escapejs }}?')">{% csrf_token %}<button class="btn btn-danger btn-small">Remove</button></form></div></td></tr>{% endfor %}
+        </tbody></table></div>
+    {% else %}<div class="empty-state"><p>No materials yet.</p></div>{% endif %}
+</div>
+{% endblock %}

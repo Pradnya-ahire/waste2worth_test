@@ -1,0 +1,46 @@
+{% extends 'dashboard_base.html' %}
+{% block title %}Pickup #{{ pickup.request_id }}{% endblock %}
+{% block content %}
+<a href="{% url 'collectors:pickups' %}" class="back-link">← My pickups</a>
+<section class="welcome-section">
+    <div><p class="section-label">{{ pickup.get_request_type_display|upper }} PICKUP</p><h1>Pickup #{{ pickup.request_id }}</h1>
+        <p class="welcome-text">{{ pickup.customer.user.full_name }} · {{ pickup.customer.user.phone }} · {{ pickup.pickup_address }}</p></div>
+    <span class="badge badge-{{ pickup.request_status|lower }}">{{ pickup.get_request_status_display }}</span>
+</section>
+
+<div class="stack">
+{% if can_start or can_collect or can_pay or can_submit %}
+<div class="requests-card">
+    <div class="card-heading"><h2>Next step</h2></div>
+    <div class="action-bar">
+    {% if can_start %}
+        <div class="action-box"><h3>1. Start the pickup</h3>
+            <p class="muted" style="margin-bottom:10px">Tell the customer you are travelling to them.</p>
+            <form method="post" action="{% url 'collectors:start' pickup.request_id %}">{% csrf_token %}<button class="btn btn-primary">🚚 I am on the way</button></form></div>
+    {% endif %}
+    {% if can_collect %}
+        <div class="action-box" style="flex-basis:100%"><h3>2. Scrap collected: enter the actual weight</h3>
+            <form method="post" action="{% url 'collectors:collect' pickup.request_id %}">{% csrf_token %}
+                {% for item in pickup.items.all %}
+                <div class="weight-row"><div><strong>{{ item.material.material_name }}</strong><small>Customer estimated {{ item.approx_quantity|floatformat:2 }} kg{% if pickup.is_sell %} · ₹{{ item.applied_buying_rate|floatformat:2 }}/kg{% endif %}</small></div>
+                    <input type="number" step="0.01" min="0.01" name="weight_{{ item.request_item_id }}" placeholder="kg" class="ops-input" style="margin:0" required></div>
+                {% endfor %}
+                <button class="btn btn-success">✓ Save weight{% if pickup.is_sell %} and calculate amount{% endif %}</button></form></div>
+    {% endif %}
+    {% if can_pay %}
+        <div class="action-box"><h3>3. Pay the customer in cash</h3>
+            <p style="font-size:26px;font-weight:bold;margin-bottom:10px">₹{{ payment.amount|floatformat:2 }}</p>
+            <p class="muted" style="margin-bottom:10px">Hand over this amount, then confirm below.</p>
+            <form method="post" action="{% url 'collectors:pay' pickup.request_id %}">{% csrf_token %}<button class="btn btn-success">₹ Payment completed</button></form></div>
+    {% endif %}
+    {% if can_submit %}
+        <div class="action-box"><h3>{% if pickup.is_sell %}4.{% else %}3.{% endif %} Submit to the hub</h3>
+            <p class="muted" style="margin-bottom:10px">Take the scrap to <strong>{{ pickup.hub.hub_name }}</strong>. The hub verifies it and completes the request.</p>
+            <form method="post" action="{% url 'collectors:submit' pickup.request_id %}">{% csrf_token %}<button class="btn btn-primary">📦 Submitted to hub</button></form></div>
+    {% endif %}
+    </div>
+</div>
+{% endif %}
+{% include 'ops/_request_body.html' %}
+</div>
+{% endblock %}

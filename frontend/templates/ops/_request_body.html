@@ -1,0 +1,60 @@
+{# Shared read-only view of one request (used by Hub, Collector and Admin pages). Needs: pickup, payment #}
+<div class="detail-grid">
+    <div class="requests-card">
+        <div class="card-heading"><h2>Scrap items</h2></div>
+        <div class="table-container">
+            <table class="data-table">
+                <thead>
+                    <tr><th>Material</th><th class="num">Approx. qty</th>
+                        {% if pickup.is_sell %}<th class="num">Rate</th>{% endif %}
+                        <th class="num">Actual weight</th>
+                        {% if pickup.is_sell %}<th class="num">Final amount</th>{% endif %}
+                        <th>Photo</th></tr>
+                </thead>
+                <tbody>
+                {% for item in pickup.items.all %}
+                <tr>
+                    <td><strong>{{ item.material.material_name }}</strong></td>
+                    <td class="num">{{ item.approx_quantity|floatformat:2 }} kg</td>
+                    {% if pickup.is_sell %}<td class="num">₹{{ item.applied_buying_rate|floatformat:2 }}/kg</td>{% endif %}
+                    <td class="num">{% if item.actual_weight is not None %}{{ item.actual_weight|floatformat:2 }} kg{% else %}<span class="muted">-</span>{% endif %}</td>
+                    {% if pickup.is_sell %}<td class="num">{% if item.final_value is not None %}<span class="money">₹{{ item.final_value|floatformat:2 }}</span>{% else %}<span class="muted">Est. ₹{{ item.estimated_value|floatformat:2 }}</span>{% endif %}</td>{% endif %}
+                    <td>{% for photo in item.photos.all %}<a href="{{ photo.photo_path.url }}" target="_blank"><img class="photo-thumb" src="{{ photo.photo_path.url }}" alt="{{ item.material.material_name }}"></a>{% endfor %}</td>
+                </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% if pickup.is_sell %}
+        <div class="totals">
+            <div><small>Estimated total</small><strong>₹{{ pickup.estimated_total|floatformat:2 }}</strong></div>
+            {% if pickup.final_total is not None %}<div><small>Final amount (actual weight)</small><strong>₹{{ pickup.final_total|floatformat:2 }}</strong></div>{% endif %}
+            {% if payment %}<div><small>Cash payment</small><strong>{{ payment.get_payment_status_display }}</strong></div>{% endif %}
+        </div>
+        {% else %}
+        <p class="muted" style="margin-top:16px">Donation: no payment involved.</p>
+        {% endif %}
+    </div>
+
+    <div>
+        <div class="requests-card" style="margin-bottom:20px">
+            <div class="card-heading"><h2>Details</h2></div>
+            <dl class="info-list" style="margin-top:0">
+                <dt>Customer</dt><dd>{{ pickup.customer.user.full_name }}<br><span class="muted">{{ pickup.customer.user.phone }}</span></dd>
+                <dt>Pickup address</dt><dd>{{ pickup.pickup_address }}</dd>
+                <dt>Preferred time</dt><dd>{{ pickup.preferred_datetime|date:"d M Y, h:i A" }}</dd>
+                <dt>Hub</dt><dd>{{ pickup.hub.hub_name }}, {{ pickup.hub.area }}</dd>
+                <dt>Collector</dt><dd>{% for a in pickup.assignments.all %}{% if a.assignment_status != 'REASSIGNED' %}{{ a.collector.user.full_name }} <span class="muted">({{ a.collector.vehicle_no }})</span>{% endif %}{% empty %}<span class="muted">Not assigned yet</span>{% endfor %}</dd>
+            </dl>
+        </div>
+        <div class="requests-card">
+            <div class="card-heading"><h2>Status history</h2></div>
+            <ul class="timeline">
+                {% for log in pickup.status_logs.all reversed %}
+                <li><strong>{{ log.new_status_label }}</strong><small>{{ log.changed_at|date:"d M Y, h:i A" }}</small>
+                    {% if log.remarks %}<em>{{ log.remarks }}</em>{% endif %}</li>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+</div>

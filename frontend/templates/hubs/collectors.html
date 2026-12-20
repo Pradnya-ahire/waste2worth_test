@@ -1,0 +1,22 @@
+{% extends 'dashboard_base.html' %}
+{% block title %}Collectors{% endblock %}
+{% block content %}
+<section class="welcome-section"><div><p class="section-label">COLLECTORS</p><h1>Your collectors</h1>
+    <p class="welcome-text">Only <strong>Available</strong> collectors receive new pickups, in Round-Robin order.</p></div></section>
+<div class="requests-card">
+    {% if rows %}
+    <div class="table-container"><table class="data-table">
+        <thead><tr><th>Collector</th><th>Phone</th><th>Vehicle</th><th class="num">Open pickups</th><th>Availability</th><th></th></tr></thead>
+        <tbody>
+        {% for c, open_jobs in rows %}
+        <tr><td><strong>{{ c.user.full_name }}</strong><br><span class="muted">{{ c.user.email }}</span></td>
+            <td>{{ c.user.phone }}</td><td>{{ c.vehicle_no }}</td><td class="num">{{ open_jobs }}</td>
+            <td><span class="badge badge-{{ c.availability_status|lower }}">{{ c.get_availability_status_display }}</span></td>
+            <td><form class="inline-form" method="post" action="{% url 'hubs:collector_availability' c.pk %}">{% csrf_token %}
+                {% if c.availability_status == 'AVAILABLE' %}<input type="hidden" name="available" value="0"><button class="btn btn-light btn-small">Mark unavailable</button>
+                {% else %}<input type="hidden" name="available" value="1"><button class="btn btn-success btn-small">Mark available</button>{% endif %}</form></td></tr>
+        {% endfor %}
+        </tbody></table></div>
+    {% else %}<div class="empty-state"><p>No approved collectors yet.</p><small><a href="{% url 'hubs:associations' %}">Check collector requests</a></small></div>{% endif %}
+</div>
+{% endblock %}

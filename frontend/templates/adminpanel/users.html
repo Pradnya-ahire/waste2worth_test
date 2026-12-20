@@ -1,0 +1,19 @@
+{% extends 'dashboard_base.html' %}
+{% block title %}Users{% endblock %}
+{% block content %}
+<section class="welcome-section"><div><p class="section-label">USER MANAGEMENT</p><h1>Customers and collectors</h1>
+    <p class="welcome-text">Deactivated users cannot log in. Activate them again at any time.</p></div></section>
+<div class="filter-tabs">{% for key, label in roles %}<a href="?role={{ key }}" class="{% if key == role %}active{% endif %}">{{ label }}</a>{% endfor %}</div>
+<form class="toolbar" method="get"><input type="hidden" name="role" value="{{ role }}">
+    <input type="search" name="q" value="{{ query }}" placeholder="Search name, email or phone" style="min-width:260px"><button class="btn btn-light btn-small">Search</button></form>
+<div class="requests-card">
+    {% if users %}<div class="table-container"><table class="data-table">
+        <thead><tr><th>Name</th><th>Email</th><th>Phone</th><th>Joined</th><th>Status</th><th></th></tr></thead><tbody>
+        {% for u in users %}<tr><td><strong>{{ u.full_name }}</strong></td><td>{{ u.email }}</td><td>{{ u.phone }}</td><td>{{ u.created_at|date:"d M Y" }}</td>
+            <td><span class="badge badge-{{ u.account_status|lower }}">{{ u.get_account_status_display }}</span></td>
+            <td><form class="inline-form" method="post" action="{% url 'adminpanel:user_toggle' u.pk %}">{% csrf_token %}
+                {% if u.account_status == 'INACTIVE' %}<button class="btn btn-success btn-small">Activate</button>{% else %}<button class="btn btn-danger btn-small">Deactivate</button>{% endif %}</form></td></tr>{% endfor %}
+        </tbody></table></div>
+    {% else %}<div class="empty-state"><p>No users found.</p></div>{% endif %}
+</div>
+{% endblock %}

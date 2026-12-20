@@ -1,0 +1,9 @@
+{% extends 'dashboard_base.html' %}
+{% block title %}Request #{{ pickup.request_id }}{% endblock %}
+{% block content %}
+<a href="{% url 'adminpanel:requests' %}" class="back-link">← All requests</a>
+<section class="welcome-section"><div><p class="section-label">{{ pickup.get_request_type_display|upper }} REQUEST</p><h1>Request #{{ pickup.request_id }}</h1>
+    <p class="welcome-text">{{ pickup.customer.user.full_name }} → {{ pickup.hub.hub_name }} · {{ pickup.created_at|date:"d M Y, h:i A" }}</p></div>
+    <span class="badge badge-{{ pickup.request_status|lower }}">{{ pickup.get_request_status_display }}</span></section>
+{% include 'ops/_request_body.html' %}
+{% endblock %}
