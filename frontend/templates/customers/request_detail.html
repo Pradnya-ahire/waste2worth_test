@@ -1,0 +1,101 @@
+{% extends 'dashboard_base.html' %}
+{% load static %}
+{% block title %}Request #{{ pickup.request_id }}{% endblock %}
+
+{% block content %}
+<a href="{% url 'customers:request_history' %}" class="back-link">← All requests</a>
+<section class="welcome-section">
+    <div>
+        <p class="section-label">{{ pickup.get_request_type_display|upper }} REQUEST</p>
+        <h1>Request #{{ pickup.request_id }}</h1>
+        <p class="welcome-text">Sent to {{ pickup.hub.hub_name }} on {{ pickup.created_at|date:"d M Y, h:i A" }}</p>
+    </div>
+    <span class="badge badge-{{ pickup.request_status|lower }}" id="status-badge">{{ pickup.get_request_status_display }}</span>
+</section>
+
+<div class="requests-card" style="margin-bottom:20px" id="tracker"
+     data-status-url="{% url 'customers:request_status' pickup.request_id %}"
+     data-current="{{ pickup.request_status }}" data-logs="{{ pickup.status_logs.all|length }}">
+    <div class="card-heading"><h2>Pickup tracking</h2><span class="muted">Updates automatically</span></div>
+    {% if steps %}
+    <div class="stepper">
+        {% for code, label, state in steps %}
+        <div class="step {{ state }}"><div class="dot">{% if state == 'done' %}✓{% else %}{{ forloop.counter }}{% endif %}</div>{{ label }}</div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="rejected-banner"><strong>This request was rejected by the hub.</strong>
+        {% for log in pickup.status_logs.all %}{% if log.new_status == 'REJECTED' and log.remarks %}<br>Reason: {{ log.remarks }}{% endif %}{% endfor %}
+        You can create a new request with another hub.</div>
+    {% endif %}
+</div>
+
+<div class="detail-grid">
+    <div class="requests-card">
+        <div class="card-heading"><h2>Scrap items</h2></div>
+        <div class="table-container">
+            <table class="data-table">
+                <thead>
+                    <tr><th>Material</th><th class="num">Approx. qty</th>
+                        {% if pickup.is_sell %}<th class="num">Rate</th><th class="num">Estimated</th>{% endif %}
+                        <th class="num">Actual weight</th>
+                        {% if pickup.is_sell %}<th class="num">Final amount</th>{% endif %}
+                        <th>Photo</th></tr>
+                </thead>
+                <tbody>
+                {% for item in pickup.items.all %}
+                <tr>
+                    <td><strong>{{ item.material.material_name }}</strong></td>
+                    <td class="num">{{ item.approx_quantity|floatformat:2 }} kg</td>
+                    {% if pickup.is_sell %}
+                    <td class="num">₹{{ item.applied_buying_rate|floatformat:2 }}/kg</td>
+                    <td class="num">₹{{ item.estimated_value|floatformat:2 }}</td>
+                    {% endif %}
+                    <td class="num">{% if item.actual_weight is not None %}{{ item.actual_weight|floatformat:2 }} kg{% else %}<span class="muted">Not weighed yet</span>{% endif %}</td>
+                    {% if pickup.is_sell %}
+                    <td class="num">{% if item.final_value is not None %}<span class="money">₹{{ item.final_value|floatformat:2 }}</span>{% else %}<span class="muted">-</span>{% endif %}</td>
+                    {% endif %}
+                    <td>{% for photo in item.photos.all %}<a href="{{ photo.photo_path.url }}" target="_blank"><img class="photo-thumb" src="{{ photo.photo_path.url }}" alt="{{ item.material.material_name }} photo"></a>{% endfor %}</td>
+                </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        {% if pickup.is_sell %}
+        <div class="totals">
+            <div><small>Estimated total</small><strong>₹{{ pickup.estimated_total|floatformat:2 }}</strong></div>
+            {% if has_actual_weights %}<div><small>Actual weight</small><strong>{{ pickup.actual_weight_total|floatformat:2 }} kg</strong></div>{% endif %}
+            {% if pickup.final_total is not None %}<div><small>Final amount</small><strong>₹{{ pickup.final_total|floatformat:2 }}</strong></div>{% endif %}
+        </div>
+        {% if pickup.final_total is None and pickup.request_status != 'REJECTED' %}
+        <p class="pending-note">The final amount is calculated from the actual weight after the collector weighs your scrap. The collector pays you in cash.</p>
+        {% endif %}
+        {% else %}
+        <p class="muted" style="margin-top:16px">This is a donation, so no payment is involved.</p>
+        {% endif %}
+    </div>
+
+    <div>
+        <div class="requests-card" style="margin-bottom:20px">
+            <div class="card-heading"><h2>Pickup details</h2></div>
+            <dl class="info-list" style="margin-top:0">
+                <dt>Hub</dt><dd>{{ pickup.hub.hub_name }}<br><span class="muted">{{ pickup.hub.address }}, {{ pickup.hub.area }}</span></dd>
+                <dt>Pickup address</dt><dd>{{ pickup.pickup_address }}</dd>
+                <dt>Preferred time</dt><dd>{{ pickup.preferred_datetime|date:"d M Y, h:i A" }}</dd>
+            </dl>
+        </div>
+        <div class="requests-card">
+            <div class="card-heading"><h2>Status history</h2></div>
+            <ul class="timeline">
+                {% for log in pickup.status_logs.all reversed %}
+                <li><strong>{{ log.new_status_label }}</strong><small>{{ log.changed_at|date:"d M Y, h:i A" }}</small>
+                    {% if log.remarks %}<em>{{ log.remarks }}</em>{% endif %}</li>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}<script src="{% static 'js/request_status.js' %}"></script>{% endblock %}

@@ -1,0 +1,81 @@
+{% load static %}<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Dashboard{% endblock %} | Waste2Worth</title>
+    <link rel="stylesheet" href="{% static 'css/dashboard.css' %}">
+    <link rel="stylesheet" href="{% static 'css/customer.css' %}">
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+<div class="dashboard-container">
+
+    <!-- SIDEBAR (menu items depend on the logged-in user's role) -->
+    <aside class="sidebar">
+        <a href="{% url 'accounts:home' %}" class="logo">
+            <span class="logo-icon">♻</span>
+            <h2>Waste2Worth</h2>
+        </a>
+
+        <p class="menu-heading">MAIN MENU</p>
+        <nav class="sidebar-menu">
+            {% with vn=request.resolver_match.view_name %}
+            {# The Dashboard link is highlighted unless the customer is on one of the Module 2 pages #}
+            <a href="{% url user.dashboard_url_name %}" class="{% if vn|slice:':10' == 'customers:' and vn != 'customers:dashboard' %}{% else %}active{% endif %}">▦ Dashboard</a>
+
+            {% if user.role == 'CUSTOMER' %}
+                <a href="{% url 'customers:rates' %}" class="{% if vn == 'customers:rates' %}active{% endif %}">▤ Market Rates</a>
+                <a href="{% url 'customers:find_hubs' %}" class="{% if vn == 'customers:find_hubs' or vn == 'customers:create_request' %}active{% endif %}">＋ New Request</a>
+                <a href="{% url 'customers:request_history' %}" class="{% if vn == 'customers:request_history' or vn == 'customers:request_detail' %}active{% endif %}">▣ My Requests</a>
+            {% elif user.role == 'SCRAP_COLLECTOR' %}
+                <a href="#" class="disabled">▣ Assigned Pickups <span class="soon">Module 4</span></a>
+            {% elif user.role == 'COLLECTION_HUB' %}
+                <a href="#" class="disabled">▣ Pickup Requests <span class="soon">Module 3</span></a>
+                <a href="#" class="disabled">▤ Inventory <span class="soon">Module 3</span></a>
+            {% elif user.role == 'ADMIN' %}
+                <a href="{% url 'admin:index' %}">▣ Approvals (Django admin)</a>
+            {% endif %}
+            {% endwith %}
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="sidebar-profile">
+                <div class="profile-avatar">{{ user.initials }}</div>
+                <div>
+                    <h4>{{ user.full_name }}</h4>
+                    <p>{{ user.get_role_display }}</p>
+                </div>
+            </div>
+            <form method="post" action="{% url 'accounts:logout' %}">
+                {% csrf_token %}
+                <button type="submit" class="logout">↪ Logout</button>
+            </form>
+        </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+        <header class="topbar">
+            <div class="location"><span>⌖</span> {% block location %}Pune, Maharashtra{% endblock %}</div>
+            <div class="topbar-profile">
+                <div class="top-avatar">{{ user.initials }}</div>
+                <div>
+                    <h4>{{ user.full_name }}</h4>
+                    <p>{{ user.get_role_display }}</p>
+                </div>
+            </div>
+        </header>
+
+        {% if messages %}
+        {% for message in messages %}
+        <div class="alert alert-{{ message.tags|default:'info' }}">{{ message }}</div>
+        {% endfor %}
+        {% endif %}
+
+        {% block content %}{% endblock %}
+    </main>
+</div>
+{% block extra_js %}{% endblock %}
+</body>
+</html>

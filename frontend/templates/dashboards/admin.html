@@ -1,0 +1,39 @@
+{% extends 'dashboard_base.html' %}
+{% block title %}Admin Dashboard{% endblock %}
+
+{% block content %}
+<section class="welcome-section">
+    <div>
+        <p class="section-label">ADMIN DASHBOARD</p>
+        <h1>Welcome, {{ user.first_name }} <span>✦</span></h1>
+        <p class="welcome-text">Platform overview.</p>
+    </div>
+    <a href="{% url 'admin:accounts_collectionhub_changelist' %}" class="new-request-btn">Review hub registrations →</a>
+</section>
+
+<section class="stats-container four">
+    <div class="stat-card">
+        <div class="stat-top"><p>Customers</p><span class="stat-icon green">🏠</span></div>
+        <h2>{{ total_customers }}</h2>
+    </div>
+    <div class="stat-card">
+        <div class="stat-top"><p>Collectors</p><span class="stat-icon blue">🚚</span></div>
+        <h2>{{ total_collectors }}</h2>
+    </div>
+    <div class="stat-card">
+        <div class="stat-top"><p>Hubs</p><span class="stat-icon orange">🏭</span></div>
+        <h2>{{ total_hubs }}</h2>
+    </div>
+    <div class="stat-card">
+        <div class="stat-top"><p>Hubs awaiting approval</p><span class="stat-icon orange">⏳</span></div>
+        <h2>{{ pending_hubs }}</h2>
+    </div>
+</section>
+
+<div class="requests-card">
+    <div class="empty-state">
+        <p>Material rates, user management and request monitoring come with Module 5.</p>
+        <small>For now, hub approvals are done in the Django admin site.</small>
+    </div>
+</div>
+{% endblock %}

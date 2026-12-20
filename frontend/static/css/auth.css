@@ -1,0 +1,207 @@
+/* Login, registration and shared alert styles (uses the same green palette as style.css) */
+
+body { background: radial-gradient(ellipse at 50% 0%, #DDF7E6 0%, #F0FBF4 55%); min-height: 100vh; display: flex; flex-direction: column; }
+.logo-link { text-decoration: none; color: inherit; }
+.inline-form { display: inline; margin: 0; }
+.nav-link-button {
+    background: none; border: none; cursor: pointer; padding: 0;
+    font: inherit; font-size: 15px; font-weight: bold; color: #14532D;
+}
+.nav-link-button:hover { text-decoration: underline; }
+
+/* ---- Messages ---- */
+.message-stack { max-width: 640px; margin: 20px auto 0; padding: 0 20px; width: 100%; }
+.alert { padding: 13px 16px; border-radius: 10px; font-size: 14px; margin-bottom: 12px; line-height: 1.5; }
+.alert-success { background: #E7F5E9; color: #176534; border: 1px solid #BFE3C6; }
+.alert-error   { background: #FDECEC; color: #9B1C1C; border: 1px solid #F5C2C2; }
+.alert-warning { background: #FFF4DF; color: #8A5A0F; border: 1px solid #F0D9A8; }
+.alert-info    { background: #EAF2F8; color: #2C5F86; border: 1px solid #C5DCEE; }
+
+/* ---- Page + card ---- */
+.auth-page { flex: 1; display: flex; justify-content: center; padding: 45px 20px 60px; }
+.auth-card {
+    background: #fff; border: 1px solid #DDEBDD; border-radius: 18px;
+    padding: 38px 40px; width: 100%; max-width: 640px; height: fit-content;
+    box-shadow: 0 6px 24px rgba(22, 101, 52, 0.06);
+}
+.auth-card.narrow { max-width: 460px; }
+.auth-card.wide { max-width: 860px; }
+.center-text { text-align: center; }
+.big-icon { font-size: 48px; margin-bottom: 8px; }
+.auth-card h1 { font-size: 30px; color: #14532D; margin: 6px 0 8px; }
+.auth-subtitle { color: #718579; font-size: 15px; margin-bottom: 26px; line-height: 1.5; }
+.section-tag { color: #16A34A; font-size: 12px; font-weight: bold; letter-spacing: 1px; }
+.back-link { display: inline-block; font-size: 13px; color: #718579; text-decoration: none; margin-bottom: 18px; }
+.back-link:hover { color: #14532D; }
+.auth-switch { margin-top: 22px; font-size: 14px; color: #718579; text-align: center; }
+.auth-switch a { color: #16A34A; font-weight: bold; text-decoration: none; }
+
+/* ---- Form ---- */
+.form-section {
+    margin: 22px 0 14px; padding-bottom: 8px; font-size: 13px; letter-spacing: .5px;
+    text-transform: uppercase; color: #14532D; border-bottom: 1px solid #E3EFE5;
+}
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.form-group { margin-bottom: 16px; }
+.form-group label { display: block; font-size: 13px; font-weight: bold; color: #2F4F3A; margin-bottom: 6px; }
+.form-control {
+    width: 100%; padding: 12px 14px; font-size: 14px; border: 1px solid #CBDCCF;
+    border-radius: 10px; background: #FAFDFB; color: #14532D; font-family: inherit;
+}
+.form-control:focus { outline: none; border-color: #16A34A; box-shadow: 0 0 0 3px rgba(22, 163, 74, .15); background: #fff; }
+.has-error .form-control { border-color: #D64545; background: #FFF8F8; }
+.help-text { display: block; margin-top: 5px; font-size: 12px; color: #8A998F; }
+.field-error { display: block; margin-top: 5px; font-size: 12px; color: #C03030; font-weight: bold; }
+.btn-primary {
+    display: inline-block; background: #16A34A; color: #fff; border: none; cursor: pointer;
+    padding: 14px 22px; border-radius: 12px; font-weight: bold; font-size: 15px; text-decoration: none;
+}
+.btn-primary:hover { background: #12853C; }
+.btn-primary.full { width: 100%; margin-top: 8px; }
+
+/* ---- Role tabs (Customer / Collector / Hub Manager) ---- */
+.register-card { max-width: 680px; }
+.role-tabs {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;
+    background: #E8F8EE; border-radius: 14px; padding: 6px; margin-bottom: 22px;
+}
+.role-tab {
+    display: flex; flex-direction: column; align-items: center; gap: 6px;
+    padding: 12px 8px; border-radius: 10px; text-decoration: none;
+    font-size: 12px; font-weight: bold; color: #5F7A68; transition: .15s;
+}
+.role-tab svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.role-tab:hover { color: #14532D; }
+.role-tab.active { background: #fff; color: #16A34A; box-shadow: 0 2px 8px rgba(22, 101, 52, .12); }
+.role-note-text { font-size: 13px; color: #718579; margin: -6px 0 18px; }
+
+@media (max-width: 760px) {
+    .form-row { grid-template-columns: 1fr; gap: 0; }
+    .auth-card { padding: 28px 22px; }
+    header { padding: 16px 5%; flex-wrap: wrap; gap: 12px; }
+    nav { gap: 16px; flex-wrap: wrap; }
+}
+
+/* Show/hide password button (added by auth.js) */
+.toggle-password {
+    position: absolute; right: 10px; top: 33px; background: none; border: none;
+    color: #16A34A; font-size: 12px; font-weight: bold; cursor: pointer; padding: 4px 6px;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* Password Recovery Page
+
+.password-recovery-page {
+    min-height: 75vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 45px 20px;
+}
+
+.recovery-card {
+    background: #ffffff;
+    border-radius: 22px;
+    padding: 38px;
+    box-shadow: 0 12px 40px rgba(20, 83, 45, 0.09);
+    text-align: left;
+    max-width: 510px;
+    width: 100%;
+}
+
+.recovery-icon {
+    width: 65px;
+    height: 65px;
+    border-radius: 18px;
+    background: #e5f7eb;
+    color: #16a34a;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 27px;
+    margin-bottom: 22px;
+}
+
+.recovery-card h1 {
+    color: #14532d;
+    font-size: 30px;
+    margin-bottom: 12px;
+}
+
+.recovery-info {
+    display: flex;
+    gap: 15px;
+    align-items: flex-start;
+    background: #f0faf3;
+    padding: 18px;
+    border-radius: 13px;
+    margin: 25px 0;
+    color: #15803d;
+}
+
+.recovery-info p {
+    color: #64748b;
+    font-size: 13px;
+    margin: 6px 0 0;
+    line-height: 1.6;
+}
+
+.recovery-button {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    padding: 15px;
+    border-radius: 11px;
+    text-decoration: none;
+    transition: 0.3s ease;
+}
+
+.recovery-button:hover {
+    background: #15803d;
+    transform: translateY(-2px);
+}
+
+.recovery-card .auth-switch {
+    text-align: center;
+    margin-top: 25px;
+}
+
+.recovery-security {
+    border-top: 1px solid #e5e7eb;
+    margin-top: 25px;
+    padding-top: 18px;
+    text-align: center;
+    color: #64748b;
+    font-size: 12px;
+}
+
+.recovery-security i {
+    color: #16a34a;
+    margin-right: 5px;
+}
+
+@media (max-width: 600px) {
+    .recovery-card {
+        padding: 25px 20px;
+    }
+
+    .recovery-card h1 {
+        font-size: 25px;
+    }
+} */

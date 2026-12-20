@@ -1,0 +1,53 @@
+{% extends 'dashboard_base.html' %}
+{% block title %}My Requests{% endblock %}
+
+{% block content %}
+<section class="welcome-section">
+    <div>
+        <p class="section-label">MY REQUESTS</p>
+        <h1>Request history</h1>
+        <p class="welcome-text">All your Sell and Donate pickups.</p>
+    </div>
+    <a href="{% url 'customers:find_hubs' %}" class="new-request-btn">+ New Request</a>
+</section>
+
+<div class="filter-tabs">
+    {% for key, label in filters %}
+    <a href="?filter={{ key }}" class="{% if key == current_filter %}active{% endif %}">{{ label }}</a>
+    {% endfor %}
+</div>
+
+<div class="requests-card">
+    {% if requests %}
+    <div class="table-container">
+        <table class="data-table">
+            <thead>
+                <tr><th>Request</th><th>Type</th><th>Hub</th><th>Materials</th><th>Pickup time</th><th class="num">Amount</th><th>Status</th></tr>
+            </thead>
+            <tbody>
+            {% for r in requests %}
+            <tr>
+                <td><a href="{% url 'customers:request_detail' r.request_id %}">#{{ r.request_id }}</a></td>
+                <td><span class="type-pill">{{ r.get_request_type_display }}</span></td>
+                <td>{{ r.hub.hub_name }}</td>
+                <td class="muted">{% for item in r.items.all %}{{ item.material.material_name }}{% if not forloop.last %}, {% endif %}{% endfor %}</td>
+                <td>{{ r.preferred_datetime|date:"d M Y, h:i A" }}</td>
+                <td class="num">
+                    {% if not r.is_sell %}<span class="muted">Donation</span>
+                    {% elif r.final_total is not None %}<span class="money">₹{{ r.final_total|floatformat:2 }}</span>
+                    {% else %}<span class="muted">Est. ₹{{ r.estimated_total|floatformat:2 }}</span>{% endif %}
+                </td>
+                <td><span class="badge badge-{{ r.request_status|lower }}">{{ r.get_request_status_display }}</span></td>
+            </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <div class="empty-state">
+        <p>{% if current_filter == 'all' %}You have not made any requests yet.{% else %}No requests in this view.{% endif %}</p>
+        <small><a href="{% url 'customers:find_hubs' %}">Create a pickup request</a></small>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

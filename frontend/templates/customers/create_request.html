@@ -1,0 +1,93 @@
+{% extends 'dashboard_base.html' %}
+{% load static %}
+{% block title %}New Pickup Request{% endblock %}
+
+{% block content %}
+<a href="{% url 'customers:find_hubs' %}" class="back-link">← Choose a different hub</a>
+<div class="page-head">
+    <p class="section-label">STEP 2 OF 2</p>
+    <h1>Create pickup request</h1>
+</div>
+
+<div class="hub-banner">
+    <div>
+        <strong>{{ hub.hub_name }}</strong>
+        <small>{{ hub.address }}, {{ hub.area }} - {{ hub.pin_code }}</small>
+    </div>
+    <span class="badge badge-approved">Approved hub</span>
+</div>
+
+<form method="post" enctype="multipart/form-data" id="request-form" novalidate>
+    {% csrf_token %}
+    {% if form.non_field_errors %}<div class="alert alert-error">{{ form.non_field_errors }}</div>{% endif %}
+
+    <div class="form-card">
+        <h2>1. What would you like to do?</h2>
+        <p class="hint">Selling is paid in cash by the collector at pickup. Donating involves no payment.</p>
+        <div class="type-toggle">
+            {% for radio in form.request_type %}
+            <label>
+                {{ radio.tag }}
+                <span class="option">
+                    {% if radio.data.value == 'SELL' %}<strong>Sell scrap</strong><span>Get paid at the company buying rate</span>
+                    {% else %}<strong>Donate scrap</strong><span>Free pickup, no payment</span>{% endif %}
+                </span>
+            </label>
+            {% endfor %}
+        </div>
+        {{ form.request_type.errors }}
+    </div>
+
+    <div class="form-card">
+        <h2>2. Select scrap and upload a photo of each</h2>
+        <p class="hint">Tick every material you have, enter an approximate quantity and add one photo for it.</p>
+        {% for row in form.material_rows %}
+        <div class="material-row" data-rate="{{ row.rate.company_buying_rate|default_if_none:'' }}">
+            <div class="material-head">
+                <label>
+                    <input type="checkbox" class="use-box" name="{{ row.use.html_name }}" id="{{ row.use.id_for_label }}" {% if row.use.value %}checked{% endif %}>
+                    {{ row.material.material_name }}
+                </label>
+                {% if row.rate %}<span class="rate-chip">₹{{ row.rate.company_buying_rate|floatformat:2 }}/kg</span>
+                {% else %}<span class="rate-chip none">Rate not set</span>{% endif %}
+                <span class="row-estimate"></span>
+            </div>
+            {{ row.use.errors }}
+            <div class="row-fields">
+                <div class="field">
+                    <label for="{{ row.qty.id_for_label }}">Approx. quantity (kg)</label>
+                    {{ row.qty }}{{ row.qty.errors }}
+                </div>
+                <div class="field">
+                    <label for="{{ row.photo.id_for_label }}">Photo of this scrap</label>
+                    {{ row.photo }}{{ row.photo.errors }}
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <div class="empty-state"><p>No scrap materials are available yet.</p></div>
+        {% endfor %}
+    </div>
+
+    <div class="form-card">
+        <h2>3. Pickup address and time</h2>
+        <p class="hint">Where and when should the collector come?</p>
+        <div class="field-grid">
+            <div class="field"><label for="{{ form.pickup_address.id_for_label }}">Pickup address</label>
+                {{ form.pickup_address }}{{ form.pickup_address.errors }}</div>
+            <div class="field"><label for="{{ form.preferred_datetime.id_for_label }}">Preferred date and time</label>
+                {{ form.preferred_datetime }}{{ form.preferred_datetime.errors }}</div>
+        </div>
+    </div>
+
+    <div class="estimate-box" id="estimate-box">
+        <div>
+            <strong id="estimate-text">₹0.00</strong>
+            <small id="estimate-note">Estimated value. The final amount depends on the actual weight collected.</small>
+        </div>
+        <button type="submit" class="btn btn-light">Submit pickup request →</button>
+    </div>
+</form>
+{% endblock %}
+
+{% block extra_js %}<script src="{% static 'js/request_form.js' %}"></script>{% endblock %}

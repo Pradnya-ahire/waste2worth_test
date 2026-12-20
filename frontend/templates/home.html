@@ -1,0 +1,206 @@
+{% extends 'base.html' %}
+{% block title %}Waste2Worth | Turn your waste into worth{% endblock %}
+{% block content %}
+<!-- HERO SECTION -->
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <div class="location-tag">
+                ♧ Pune's smarter scrap network
+            </div>
+
+            <h1>
+                Turn your waste<br>
+                into <span>worth.</span>
+            </h1>
+
+            <p class="hero-description">
+                Schedule doorstep scrap pickup, get transparent rates,
+                or donate reusable materials to a greener Pune.
+            </p>
+
+            <div class="hero-buttons">
+                <a href="{% url 'accounts:register_customer' %}" class="pickup-btn">
+                    Schedule a pickup →
+                </a>
+
+                <a href="#how-it-works" class="demo-btn">
+                    Explore demo
+                </a>
+            </div>
+
+            <div class="trust-points">
+                <span>✓ Verified collectors</span>
+                <span>✓ Fair daily rates</span>
+                <span>✓ Digital tracking</span>
+            </div>
+
+        </div>
+
+
+        <!-- IMPACT CARD -->
+        <div class="hero-visual">
+
+            <div class="material-tags">
+                <span>Paper</span>
+                <span>Plastic</span>
+                <span>Metal</span>
+                <span>+ 8 more</span>
+            </div>
+
+            <div class="impact-card">
+
+                <p>This month's impact</p>
+
+                <h2>12,480 <small>kg</small></h2>
+
+                <div class="progress-bar">
+                    <div class="progress"></div>
+                </div>
+
+                <h4>♧ Equivalent to 186 trees saved</h4>
+
+            </div>
+
+            <div class="pickup-card">
+
+                <div class="truck-icon">♧</div>
+
+                <div>
+                    <p>Pickup confirmed</p>
+                    <h3>Tomorrow, 10:30 AM</h3>
+                    <small>◎ Kothrud, Pune</small>
+                </div>
+
+                <div class="confirmed">✓</div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- HOW IT WORKS -->
+    <section class="how-it-works" id="how-it-works">
+
+        <p class="section-tag">SIMPLE & TRANSPARENT</p>
+
+        <h2>From doorstep to new purpose</h2>
+
+        <p class="section-subtitle">
+            Three easy steps. We handle the rest.
+        </p>
+
+        <div class="steps-container">
+
+            <div class="step-card">
+                <div class="step-top">
+                    <span class="step-icon">▦</span>
+                    <span class="step-number">01</span>
+                </div>
+
+                <h3>Request pickup</h3>
+
+                <p>
+                    Choose materials, enter quantity and select
+                    a time that works for you.
+                </p>
+            </div>
+
+
+            <div class="step-card">
+                <div class="step-top">
+                    <span class="step-icon">♧</span>
+                    <span class="step-number">02</span>
+                </div>
+
+                <h3>We collect</h3>
+
+                <p>
+                    A verified collector arrives, weighs your
+                    scrap and confirms its value.
+                </p>
+            </div>
+
+
+            <div class="step-card">
+                <div class="step-top">
+                    <span class="step-icon">♻</span>
+                    <span class="step-number">03</span>
+                </div>
+
+                <h3>Waste gets a new life</h3>
+
+                <p>
+                    Materials reach your nearest hub for
+                    responsible sorting and recycling.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- SCRAP RATES -->
+    <section class="scrap-rates" id="scrap-rates">
+
+        <p class="section-tag">TODAY'S BUYING RATES</p>
+
+        <h2>Know what your scrap is worth</h2>
+
+        <p class="section-subtitle">
+            Sample rates for Pune. Live rates arrive with the Customer module.
+        </p>
+
+        <div class="rates-container">
+
+            <div class="rate-card">
+                <div class="material-code">NP</div>
+                <div class="material-info">
+                    <h3>Newspaper</h3>
+                    <p>Clean & dry</p>
+                </div>
+                <div class="price">₹15 <small>/kg</small></div>
+            </div>
+
+
+            <div class="rate-card">
+                <div class="material-code">CB</div>
+                <div class="material-info">
+                    <h3>Cardboard</h3>
+                    <p>Clean & dry</p>
+                </div>
+                <div class="price">₹12 <small>/kg</small></div>
+            </div>
+
+
+            <div class="rate-card">
+                <div class="material-code">PL</div>
+                <div class="material-info">
+                    <h3>Plastic</h3>
+                    <p>Clean & dry</p>
+                </div>
+                <div class="price">₹23 <small>/kg</small></div>
+            </div>
+
+
+            <div class="rate-card">
+                <div class="material-code">FE</div>
+                <div class="material-info">
+                    <h3>Iron</h3>
+                    <p>Clean & dry</p>
+                </div>
+                <div class="price">₹32 <small>/kg</small></div>
+            </div>
+
+        </div>
+
+        <a href="{% url 'accounts:login' %}" class="all-rates">
+            See all material rates →
+        </a>
+
+    </section>
+{% endblock %}

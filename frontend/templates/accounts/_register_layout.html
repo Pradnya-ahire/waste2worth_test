@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+{% block title %}Create your account | Waste2Worth{% endblock %}
+
+{% block content %}
+<section class="auth-page">
+    <div class="auth-card register-card">
+        <a href="{% url 'accounts:home' %}" class="back-link">← Back to home</a>
+        <p class="section-tag">JOIN THE NETWORK</p>
+        <h1>Create your account</h1>
+        <p class="auth-subtitle">Choose how you'll help turn waste into worth.</p>
+
+        <!-- Role tabs = the "Select Role" step. Each tab is a normal link to that role's form. -->
+        <nav class="role-tabs" aria-label="Account type">
+            <a href="{% url 'accounts:register_customer' %}" class="role-tab{% if active_role == 'customer' %} active{% endif %}">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg>
+                <span>Customer</span>
+            </a>
+            <a href="{% url 'accounts:register_collector' %}" class="role-tab{% if active_role == 'collector' %} active{% endif %}">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6h12v10H2z"/><path d="M14 9h4l3 3v4h-7"/><circle cx="6.5" cy="17.5" r="1.8"/><circle cx="17.5" cy="17.5" r="1.8"/></svg>
+                <span>Collector</span>
+            </a>
+            <a href="{% url 'accounts:register_hub' %}" class="role-tab{% if active_role == 'hub' %} active{% endif %}">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4h9v17"/><path d="M14 9h5v12"/><path d="M3 21h18"/><path d="M8 8h3M8 12h3M8 16h3"/></svg>
+                <span>Hub Manager</span>
+            </a>
+        </nav>
+
+        {% block role_note %}{% endblock %}
+
+        <form method="post" novalidate>
+            {% csrf_token %}
+            {% if form.non_field_errors %}
+            <div class="alert alert-error">{{ form.non_field_errors }}</div>
+            {% endif %}
+
+            <div class="form-row">
+                {% include 'partials/_form_field.html' with field=form.full_name %}
+                {% include 'partials/_form_field.html' with field=form.phone %}
+            </div>
+            <div class="form-row">
+                {% include 'partials/_form_field.html' with field=form.email %}
+                {% include 'partials/_form_field.html' with field=form.password %}
+            </div>
+
+            {% block role_fields %}{% endblock %}
+
+            <button type="submit" class="btn-primary full">{% block submit_label %}Create account →{% endblock %}</button>
+        </form>
+
+        <p class="auth-switch">Already registered? <a href="{% url 'accounts:login' %}">Log in</a></p>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+{% load static %}<script src="{% static 'js/auth.js' %}"></script>
+{% endblock %}
