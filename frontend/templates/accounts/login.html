@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% block title %}Log in | Waste2Worth{% endblock %}
+
+{% block content %}
+<section class="auth-page">
+    <div class="auth-card narrow">
+        <p class="section-tag">WELCOME BACK</p>
+        <h1>Log in</h1>
+        <p class="auth-subtitle">Customers, collectors, hubs and admins all log in here.</p>
+
+        <form method="post" novalidate>
+            {% csrf_token %}
+            {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
+
+            {% if form.non_field_errors %}
+            <div class="alert alert-error">
+                {% for error in form.non_field_errors %}<div>{{ error }}</div>{% endfor %}
+            </div>
+            {% endif %}
+
+            {% include 'partials/_form_field.html' with field=form.username %}
+            {% include 'partials/_form_field.html' with field=form.password %}
+
+            <button type="submit" class="btn-primary full">Log in</button>
+        </form>
+
+        <p class="auth-switch">
+        <a href="{% url 'accounts:password_reset' %}">Forgot Password?</a>
+        </p>
+
+        <p class="auth-switch">
+        New here? <a href="{% url 'accounts:register' %}">Create an account</a>
+        </p>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+{% load static %}<script src="{% static 'js/auth.js' %}"></script>
+{% endblock %}

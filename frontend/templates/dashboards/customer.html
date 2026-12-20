@@ -1,0 +1,80 @@
+{% extends 'dashboard_base.html' %}
+
+{% block title %}Customer Dashboard{% endblock %}
+{% block location %}{{ profile.city }} - {{ profile.pin_code }}{% endblock %}
+
+{% block content %}
+<section class="welcome-section">
+    <div>
+        <p class="section-label">CUSTOMER DASHBOARD</p>
+        <h1>Welcome, {{ user.first_name }}!</h1>
+        <p class="welcome-text">Sell or donate your scrap and track every pickup.</p>
+    </div>
+    <a href="{% url 'customers:find_hubs' %}" class="new-request-btn">+ New Request</a>
+</section>
+
+<section class="stats-container four">
+    <div class="stat-card">
+        <div class="stat-top"><p>Active requests</p><span class="stat-icon orange">⏳</span></div>
+        <h2>{{ active_requests }}</h2><p class="stat-description">Currently in progress</p>
+    </div>
+    <div class="stat-card">
+        <div class="stat-top"><p>Completed</p><span class="stat-icon green">✓</span></div>
+        <h2>{{ completed_requests }}</h2><p class="stat-description">Finished pickups</p>
+    </div>
+    <div class="stat-card">
+        <div class="stat-top"><p>Total requests</p><span class="stat-icon blue">▣</span></div>
+        <h2>{{ total_requests }}</h2><p class="stat-description">Sell and donate</p>
+    </div>
+    <div class="stat-card">
+        <div class="stat-top"><p>Total earned</p><span class="stat-icon green">₹</span></div>
+        <h2>₹{{ total_earned|floatformat:2 }}</h2><p class="stat-description">From completed sales</p>
+    </div>
+</section>
+
+<section class="dashboard-bottom">
+    <div class="requests-card">
+        <div class="card-heading">
+            <div><h2>Recent requests</h2><p class="muted">Your latest pickups and their status.</p></div>
+            <a href="{% url 'customers:request_history' %}" class="btn btn-light btn-small">View all</a>
+        </div>
+        {% if recent_requests %}
+        <div class="table-container">
+            <table class="data-table">
+                <thead><tr><th>Request</th><th>Type</th><th>Hub</th><th>Pickup time</th><th>Status</th></tr></thead>
+                <tbody>
+                {% for r in recent_requests %}
+                <tr>
+                    <td><a href="{% url 'customers:request_detail' r.request_id %}">#{{ r.request_id }}</a></td>
+                    <td><span class="type-pill">{{ r.get_request_type_display }}</span></td>
+                    <td>{{ r.hub.hub_name }}</td>
+                    <td>{{ r.preferred_datetime|date:"d M Y, h:i A" }}</td>
+                    <td><span class="badge badge-{{ r.request_status|lower }}">{{ r.get_request_status_display }}</span></td>
+                </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <div class="empty-state">
+            <p>No pickup requests yet.</p>
+            <small>Find a hub near you and create your first Sell or Donate request.</small>
+        </div>
+        {% endif %}
+    </div>
+
+    <div class="impact-card">
+        <p class="section-label">QUICK LINKS</p>
+        <div class="quick-links">
+            <a href="{% url 'customers:find_hubs' %}" class="btn btn-primary">Find a hub and request pickup</a>
+            <a href="{% url 'customers:rates' %}" class="btn btn-light">View scrap rates</a>
+            <a href="{% url 'customers:request_history' %}" class="btn btn-light">My requests</a>
+        </div>
+        <dl class="info-list">
+            <dt>Email</dt><dd>{{ user.email }}</dd>
+            <dt>Phone</dt><dd>{{ user.phone }}</dd>
+            <dt>Address</dt><dd>{{ profile.address }}, {{ profile.city }} {{ profile.pin_code }}</dd>
+        </dl>
+    </div>
+</section>
+{% endblock %}

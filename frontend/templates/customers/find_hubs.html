@@ -1,0 +1,40 @@
+{% extends 'dashboard_base.html' %}
+{% block title %}Find a Hub{% endblock %}
+
+{% block content %}
+<div class="page-head">
+    <p class="section-label">STEP 1 OF 2</p>
+    <h1>Find a collection hub near you</h1>
+    <p>Enter your area or PIN code, then choose the hub that should collect your scrap.</p>
+</div>
+
+<form method="get" class="search-bar">
+    <input type="text" name="q" value="{{ query }}" placeholder="Area (e.g. Kothrud) or PIN code (e.g. 411038)" autofocus>
+    <button type="submit" class="btn btn-primary">Search hubs</button>
+</form>
+
+{% if results %}
+<div class="hub-list">
+    {% for hub, label in results %}
+    <div class="hub-card">
+        <div>
+            <h3>{{ hub.hub_name }}</h3>
+            <p>{{ hub.address }}</p>
+            <p>{{ hub.area }} - {{ hub.pin_code }}</p>
+            <span class="match-tag">{{ label }}</span>
+        </div>
+        <a href="{% url 'customers:create_request' hub.hub_id %}" class="btn btn-primary">Select this hub →</a>
+    </div>
+    {% endfor %}
+</div>
+{% elif searched %}
+<div class="requests-card">
+    <div class="empty-state">
+        <p>No approved hubs found for "{{ query }}".</p>
+        <small>Try your area name, or only the first 3 digits of your PIN code to see nearby hubs.</small>
+    </div>
+</div>
+{% else %}
+<div class="requests-card"><div class="empty-state"><p>Enter an area or PIN code to see hubs.</p></div></div>
+{% endif %}
+{% endblock %}

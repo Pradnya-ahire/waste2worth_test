@@ -1,0 +1,34 @@
+{% extends 'dashboard_base.html' %}
+{% block title %}Hub Dashboard{% endblock %}
+{% block location %}{{ hub.area }} - {{ hub.pin_code }}{% endblock %}
+
+{% block content %}
+<section class="welcome-section">
+    <div>
+        <p class="section-label">COLLECTION HUB DASHBOARD</p>
+        <h1>{{ hub.hub_name }} <span>✦</span></h1>
+        <p class="welcome-text">{{ hub.address }}, {{ hub.area }}</p>
+    </div>
+</section>
+
+<section class="stats-container">
+    <div class="stat-card">
+        <div class="stat-top"><p>Hub status</p><span class="stat-icon green">✓</span></div>
+        <h2 class="small-h2">{{ hub.get_approval_status_display }}</h2><p class="stat-description">Approved by admin</p>
+    </div>
+    <div class="stat-card">
+        <div class="stat-top"><p>Collectors</p><span class="stat-icon blue">🚚</span></div>
+        <h2>{{ approved_collectors }}</h2><p class="stat-description">Approved collectors</p>
+    </div>
+    <div class="stat-card">
+        <div class="stat-top"><p>Collector requests</p><span class="stat-icon orange">⏳</span></div>
+        <h2>{{ pending_collectors }}</h2><p class="stat-description">Waiting for your approval</p>
+    </div>
+</section>
+
+<div class="requests-card">
+    <div class="empty-state">
+        <p>Customer pickup requests, collector approval and inventory screens come with Module 3.</p>
+    </div>
+</div>
+{% endblock %}

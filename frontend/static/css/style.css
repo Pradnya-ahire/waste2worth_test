@@ -1,0 +1,499 @@
+
+/* GENERAL STYLING */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    color: #14532D;
+}
+
+/* HEADER */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 11%;
+    background-color: #F0FBF4;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo-icon {
+    background-color: #16A34A;
+    color: white;
+    font-size: 25px;
+    padding: 9px;
+    border-radius: 12px;
+}
+
+.logo h2 {
+    font-size: 22px;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+nav a {
+    text-decoration: none;
+    color: #14532D;
+    font-size: 15px;
+    font-weight: bold;
+}
+
+nav .get-started {
+    background-color: #16A34A;
+    color: white;
+    padding: 15px 24px;
+    border-radius: 12px;
+}
+
+/* HERO SECTION */
+.hero {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 100px 11%;
+    min-height: 650px;
+    background-color: #F0FBF4;
+    gap: 60px;
+}
+
+.hero-content {
+    width: 53%;
+}
+
+.location-tag {
+    display: inline-block;
+    background-color: white;
+    border: 1px solid #CDE8D5;
+    color: #16A34A;
+    padding: 11px 16px;
+    border-radius: 30px;
+    font-size: 14px;
+    font-weight: bold;
+    margin-bottom: 25px;
+}
+
+.hero h1 {
+    font-size: 76px;
+    line-height: 1.05;
+    font-weight: 500;
+    letter-spacing: -2px;
+    color: #14532D;
+}
+
+.hero h1 span {
+    color: #16A34A;
+}
+
+.hero-description {
+    color: #718579;
+    font-size: 20px;
+    line-height: 1.7;
+    margin-top: 25px;
+    max-width: 620px;
+}
+
+/* HERO BUTTONS */
+.hero-buttons {
+    display: flex;
+    gap: 14px;
+    margin-top: 30px;
+}
+
+.pickup-btn,
+.demo-btn {
+    text-decoration: none;
+    padding: 15px 20px;
+    border-radius: 12px;
+    font-weight: bold;
+}
+
+.pickup-btn {
+    background-color: #16A34A;
+    color: white;
+}
+
+.demo-btn {
+    background-color: white;
+    color: #14532D;
+    border: 1px solid #CDE8D5;
+}
+
+/* TRUST POINTS */
+.trust-points {
+    display: flex;
+    gap: 22px;
+    margin-top: 35px;
+    color: #64816E;
+    font-size: 14px;
+}
+
+/* RIGHT SIDE HERO */
+.hero-visual {
+    width: 47%;
+    min-height: 435px;
+    background-color: #E2F9E9;
+    border: 1px solid #D1EBDD;
+    border-radius: 35px;
+    padding: 55px 50px;
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.impact-card {
+    width: 100%;
+    background-color: white;
+    border-radius: 18px;
+    padding: 30px;
+    position: relative;
+    z-index: 1;
+}
+
+.impact-card p {
+    color: #718579;
+    font-size: 15px;
+}
+
+.impact-card h2 {
+    font-size: 40px;
+    margin: 20px 0;
+    color: #14532D;
+}
+
+.impact-card h2 small {
+    font-size: 17px;
+    color: #718579;
+}
+
+.progress-bar {
+    height: 9px;
+    background-color: #DCEFE2;
+    border-radius: 20px;
+    margin-bottom: 20px;
+}
+
+.progress {
+    width: 74%;
+    height: 9px;
+    background-color: #16A34A;
+    border-radius: 20px;
+}
+
+.impact-card h4 {
+    font-size: 14px;
+}
+
+/* MATERIAL TAGS */
+.material-tags {
+    position: absolute;
+    right: -18px;
+    top: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    z-index: 2;
+}
+
+.material-tags span {
+    background-color: white;
+    border: 1px solid #D1EBDD;
+    padding: 11px 15px;
+    border-radius: 10px;
+    font-size: 12px;
+    font-weight: bold;
+    color: #16A34A;
+}
+
+/* PICKUP CONFIRMATION */
+.pickup-card {
+    position: absolute;
+    bottom: 45px;
+    left: -20px;
+    right: 25px;
+    background-color: white;
+    border: 1px solid #E1EEE5;
+    border-radius: 18px;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    z-index: 3;
+    box-shadow: 0 10px 30px rgba(30, 90, 50, 0.06);
+}
+
+.truck-icon {
+    background-color: #F0FBF4;
+    color: #16A34A;
+    padding: 15px;
+    border-radius: 12px;
+    font-size: 23px;
+}
+
+.pickup-card p {
+    font-size: 12px;
+    color: #718579;
+    margin-bottom: 5px;
+}
+
+.pickup-card h3 {
+    font-size: 17px;
+}
+
+.pickup-card small {
+    color: #718579;
+}
+
+.confirmed {
+    margin-left: auto;
+    color: #16A34A;
+    border: 2px solid #16A34A;
+    border-radius: 50%;
+    padding: 3px 7px;
+}
+
+/* HOW IT WORKS SECTION */
+
+.how-it-works {
+    background-color: #FFFFFF;
+    padding: 100px 11%;
+    text-align: center;
+}
+
+/* Small green heading */
+.section-tag {
+    color: #16A34A;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    margin-bottom: 18px;
+}
+
+/* Main heading */
+.how-it-works h2,
+.scrap-rates h2 {
+    font-size: 38px;
+    font-weight: 500;
+    color: #14532D;
+}
+
+/* Subtitle */
+.section-subtitle {
+    color: #718579;
+    font-size: 17px;
+    margin-top: 18px;
+}
+
+/* Three cards container */
+.steps-container {
+    display: flex;
+    gap: 24px;
+    margin-top: 55px;
+    text-align: left;
+}
+
+/* Individual card */
+.step-card {
+    flex: 1;
+    background-color: #FAFEFB;
+    border: 1px solid #E0EEE4;
+    border-radius: 18px;
+    padding: 30px;
+    min-height: 240px;
+}
+
+/* Icon and number */
+.step-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.step-icon {
+    background-color: #F0FBF4;
+    color: #16A34A;
+    padding: 13px;
+    border-radius: 12px;
+    font-size: 23px;
+}
+
+.step-number {
+    color: #D6EDE0;
+    font-size: 40px;
+    font-weight: bold;
+}
+
+/* Card heading */
+.step-card h3 {
+    color: #14532D;
+    font-size: 20px;
+    font-weight: 500;
+    margin-bottom: 14px;
+}
+
+/* Card description */
+.step-card p {
+    color: #718579;
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+/* SCRAP RATES SECTION */
+
+.scrap-rates {
+    background-color: #F0FBF4;
+    padding: 100px 11%;
+    text-align: center;
+}
+
+/* Section heading */
+.scrap-rates .section-tag {
+    margin-bottom: 18px;
+}
+
+.scrap-rates h2 {
+    font-size: 38px;
+    color: #14532D;
+}
+
+.scrap-rates .section-subtitle {
+    margin-top: 18px;
+    margin-bottom: 50px;
+}
+
+/* Rates container */
+.rates-container {
+    display: flex;
+    gap: 16px;
+    justify-content: space-between;
+}
+
+/* Individual material card */
+.rate-card {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background-color: white;
+    border: 1px solid #E0EEE4;
+    border-radius: 17px;
+    padding: 20px;
+    text-align: left;
+}
+
+/* Material code box */
+.material-code {
+    background-color: #F0FBF4;
+    color: #16A34A;
+    font-size: 13px;
+    font-weight: bold;
+    padding: 15px 12px;
+    border-radius: 12px;
+}
+
+/* Material name and condition */
+.material-info {
+    flex: 1;
+}
+
+.material-info h3 {
+    color: #14532D;
+    font-size: 17px;
+    margin-bottom: 8px;
+}
+
+.material-info p {
+    color: #718579;
+    font-size: 12px;
+}
+
+/* Price */
+.price {
+    color: #16A34A;
+    font-size: 21px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.price small {
+    display: block;
+    color: #718579;
+    font-size: 12px;
+    font-weight: normal;
+    text-align: right;
+}
+
+/* See all rates link */
+.all-rates {
+    display: inline-block;
+    margin-top: 32px;
+    color: #16A34A;
+    font-weight: bold;
+    text-decoration: none;
+    font-size: 15px;
+}
+
+/* FOOTER SECTION */
+
+footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 35px 11%;
+    background-color: #FFFFFF;
+    border-top: 1px solid #E0EEE4;
+}
+
+/* Footer logo */
+.footer-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.footer-logo .logo-icon {
+    font-size: 20px;
+    padding: 7px;
+}
+
+.footer-logo h2 {
+    font-size: 20px;
+    color: #14532D;
+}
+
+/* Footer tagline */
+footer p {
+    color: #718579;
+    font-size: 14px;
+}
+
+/* Copyright */
+footer small {
+    color: #718579;
+    font-size: 13px;
+}
+
+
+
+
+
+
+
+
+
+
+
+

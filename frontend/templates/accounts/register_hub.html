@@ -1,0 +1,13 @@
+{% extends 'accounts/_register_layout.html' %}
+{% block role_note %}<p class="role-note-text">The admin reviews every hub. You can log in once your hub is approved.</p>{% endblock %}
+{% block submit_label %}Submit for admin approval →{% endblock %}
+{% block role_fields %}
+<div class="form-row">
+    {% include 'partials/_form_field.html' with field=form.hub_name %}
+    {% include 'partials/_form_field.html' with field=form.area %}
+</div>
+<div class="form-row">
+    {% include 'partials/_form_field.html' with field=form.address %}
+    {% include 'partials/_form_field.html' with field=form.pin_code %}
+</div>
+{% endblock %}

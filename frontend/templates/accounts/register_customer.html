@@ -1,0 +1,10 @@
+{% extends 'accounts/_register_layout.html' %}
+{% block role_fields %}
+<div class="form-row">
+    {% include 'partials/_form_field.html' with field=form.address %}
+    {% include 'partials/_form_field.html' with field=form.city %}
+</div>
+<div class="form-row">
+    {% include 'partials/_form_field.html' with field=form.pin_code %}
+</div>
+{% endblock %}

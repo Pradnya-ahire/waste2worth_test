@@ -1,0 +1,41 @@
+{% extends 'dashboard_base.html' %}
+{% block title %}Scrap Rates{% endblock %}
+
+{% block content %}
+<div class="page-head">
+    <p class="section-label">SCRAP MATERIALS</p>
+    <h1>Materials and current rates</h1>
+    <p>The company buying rate is what you are paid per kg when you <strong>sell</strong>. It is the same at every hub.</p>
+</div>
+
+<div class="requests-card">
+    {% if rows %}
+    <div class="table-container">
+        <table class="data-table">
+            <thead>
+                <tr><th>Material</th><th>What we accept</th><th class="num">Market rate</th><th class="num">Our buying rate</th><th>Rate valid from</th></tr>
+            </thead>
+            <tbody>
+            {% for material, rate in rows %}
+            <tr>
+                <td><strong>{{ material.material_name }}</strong></td>
+                <td class="muted">{{ material.description|default:"-" }}</td>
+                {% if rate %}
+                <td class="num">₹{{ rate.market_rate|floatformat:2 }}/kg</td>
+                <td class="num money">₹{{ rate.company_buying_rate|floatformat:2 }}/kg</td>
+                <td class="muted">{{ rate.effective_from|date:"d M Y" }}</td>
+                {% else %}
+                <td class="num muted" colspan="3">Rate not set yet</td>
+                {% endif %}
+            </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    <p class="muted" style="margin-top:16px">Market rate is a reference only. The final amount is calculated from the actual weight collected and our buying rate.</p>
+    <p style="margin-top:16px"><a href="{% url 'customers:find_hubs' %}" class="btn btn-primary">Find a hub and request pickup</a></p>
+    {% else %}
+    <div class="empty-state"><p>No scrap materials are available yet.</p><small>The admin has not added any materials.</small></div>
+    {% endif %}
+</div>
+{% endblock %}

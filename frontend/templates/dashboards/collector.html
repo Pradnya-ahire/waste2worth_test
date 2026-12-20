@@ -1,0 +1,35 @@
+{% extends 'dashboard_base.html' %}
+{% block title %}Collector Dashboard{% endblock %}
+
+{% block content %}
+<section class="welcome-section">
+    <div>
+        <p class="section-label">SCRAP COLLECTOR DASHBOARD</p>
+        <h1>Welcome, {{ user.first_name }} <span>✦</span></h1>
+        <p class="welcome-text">Your assigned pickups will appear here.</p>
+    </div>
+</section>
+
+<section class="stats-container">
+    <div class="stat-card">
+        <div class="stat-top"><p>Vehicle number</p><span class="stat-icon green">🚚</span></div>
+        <h2>{{ profile.vehicle_no }}</h2><p class="stat-description">Registered vehicle</p>
+    </div>
+    <div class="stat-card">
+        <div class="stat-top"><p>Availability</p><span class="stat-icon blue">●</span></div>
+        <h2>{{ profile.get_availability_status_display }}</h2><p class="stat-description">Set by your hub</p>
+    </div>
+    <div class="stat-card">
+        <div class="stat-top"><p>Your hub</p><span class="stat-icon orange">🏭</span></div>
+        <h2 class="small-h2">{{ association.hub.hub_name|default:"-" }}</h2>
+        <p class="stat-description">{{ association.get_association_status_display|default:"No hub" }}</p>
+    </div>
+</section>
+
+<div class="requests-card">
+    <div class="empty-state">
+        <p>No pickups assigned yet.</p>
+        <small>Viewing and updating assigned pickups comes with Module 4.</small>
+    </div>
+</div>
+{% endblock %}
