@@ -1,0 +1,11 @@
+{% extends 'dashboard_base.html' %}
+{% block title %}Hub Inventory{% endblock %}
+{% block content %}
+<section class="welcome-section"><div><p class="section-label">INVENTORY</p><h1>Stock at every hub</h1></div></section>
+<div class="requests-card">
+    {% if rows %}<div class="table-container"><table class="data-table"><thead><tr><th>Hub</th><th>Material</th><th class="num">Quantity</th><th>Last updated</th></tr></thead><tbody>
+    {% for r in rows %}<tr><td>{{ r.hub.hub_name }}</td><td><strong>{{ r.material.material_name }}</strong></td><td class="num">{{ r.quantity|floatformat:2 }} kg</td><td>{{ r.last_updated|date:"d M Y, h:i A" }}</td></tr>{% endfor %}
+    </tbody></table></div>
+    {% else %}<div class="empty-state"><p>No hub has stock yet.</p></div>{% endif %}
+</div>
+{% endblock %}

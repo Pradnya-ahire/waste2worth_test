@@ -1,0 +1,20 @@
+{# Table of requests. Needs: requests, link_url (a url name taking pk), show_customer, show_hub #}
+<div class="table-container">
+    <table class="data-table">
+        <thead><tr><th>Request</th><th>Type</th>{% if show_customer %}<th>Customer</th>{% endif %}{% if show_hub %}<th>Hub</th>{% endif %}<th>Materials</th><th>Pickup time</th><th>Status</th><th></th></tr></thead>
+        <tbody>
+        {% for r in requests %}
+        <tr>
+            <td><strong>#{{ r.request_id }}</strong></td>
+            <td><span class="badge badge-{{ r.request_type|lower }}">{{ r.get_request_type_display }}</span></td>
+            {% if show_customer %}<td>{{ r.customer.user.full_name }}</td>{% endif %}
+            {% if show_hub %}<td>{{ r.hub.hub_name }}</td>{% endif %}
+            <td class="muted">{% for item in r.items.all %}{{ item.material.material_name }} ({{ item.approx_quantity|floatformat:"-2" }} kg){% if not forloop.last %}, {% endif %}{% endfor %}</td>
+            <td>{{ r.preferred_datetime|date:"d M, h:i A" }}</td>
+            <td><span class="badge badge-{{ r.request_status|lower }}">{{ r.get_request_status_display }}</span></td>
+            <td><a class="btn btn-light btn-small" href="{% url link_url r.request_id %}">Open</a></td>
+        </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>

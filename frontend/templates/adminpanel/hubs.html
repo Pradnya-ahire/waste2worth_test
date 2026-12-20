@@ -1,0 +1,25 @@
+{% extends 'dashboard_base.html' %}
+{% block title %}Hub Approvals{% endblock %}
+{% block content %}
+<section class="welcome-section"><div><p class="section-label">HUB APPROVALS</p><h1>Collection hub registrations</h1>
+    <p class="welcome-text">A hub can log in and receive customer requests only after you approve it.</p></div></section>
+<div class="requests-card" style="margin-bottom:20px">
+    <div class="card-heading"><h2>Waiting for approval</h2></div>
+    {% if pending %}<div class="table-container"><table class="data-table">
+        <thead><tr><th>Hub</th><th>Manager</th><th>Address</th><th>PIN</th><th>Registered</th><th></th></tr></thead><tbody>
+        {% for h in pending %}<tr><td><strong>{{ h.hub_name }}</strong></td><td>{{ h.user.full_name }}<br><span class="muted">{{ h.user.email }} · {{ h.user.phone }}</span></td>
+            <td>{{ h.address }}, {{ h.area }}</td><td>{{ h.pin_code }}</td><td>{{ h.registered_at|date:"d M Y" }}</td>
+            <td><div class="row-actions">
+                <form class="inline-form" method="post" action="{% url 'adminpanel:hub_decide' h.hub_id 'approve' %}">{% csrf_token %}<button class="btn btn-success btn-small">Approve</button></form>
+                <form class="inline-form" method="post" action="{% url 'adminpanel:hub_decide' h.hub_id 'reject' %}">{% csrf_token %}<button class="btn btn-danger btn-small">Reject</button></form></div></td></tr>{% endfor %}
+        </tbody></table></div>
+    {% else %}<div class="empty-state"><p>No hub is waiting for approval.</p></div>{% endif %}
+</div>
+<div class="requests-card"><div class="card-heading"><h2>Already decided</h2></div>
+    {% if decided %}<div class="table-container"><table class="data-table"><thead><tr><th>Hub</th><th>Area</th><th>Status</th><th>Approved by</th></tr></thead><tbody>
+    {% for h in decided %}<tr><td><strong>{{ h.hub_name }}</strong></td><td>{{ h.area }} - {{ h.pin_code }}</td>
+        <td><span class="badge badge-{{ h.approval_status|lower }}">{{ h.get_approval_status_display }}</span></td>
+        <td>{{ h.approved_by_admin.user.full_name|default:"-" }}</td></tr>{% endfor %}</tbody></table></div>
+    {% else %}<div class="empty-state"><p>Nothing yet.</p></div>{% endif %}
+</div>
+{% endblock %}

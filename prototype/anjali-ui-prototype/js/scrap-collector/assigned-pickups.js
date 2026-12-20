@@ -1,0 +1,1 @@
+collectorPage('assigned-pickups',()=>head('Assigned','Assigned pickups','Open a pickup to update its status.')+toolbar(['All statuses','Assigned','On the way','Collected','Submitted','Completed'])+`<div class="card">${pickTable(mine())}</div>`);

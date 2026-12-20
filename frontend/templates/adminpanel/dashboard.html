@@ -1,0 +1,27 @@
+{% extends 'dashboard_base.html' %}
+{% block title %}Admin Dashboard{% endblock %}
+{% block content %}
+<section class="welcome-section">
+    <div><p class="section-label">ADMIN DASHBOARD</p><h1>Welcome, {{ user.first_name }} <span>✦</span></h1>
+        <p class="welcome-text">Platform overview across all hubs.</p></div>
+    {% if pending_hubs %}<a href="{% url 'adminpanel:hubs' %}" class="new-request-btn">{{ pending_hubs }} hub{{ pending_hubs|pluralize }} waiting →</a>{% endif %}
+</section>
+<section class="stats-container four">
+    <div class="stat-card"><div class="stat-top"><p>Customers</p><span class="stat-icon green">🏠</span></div><h2>{{ total_customers }}</h2></div>
+    <div class="stat-card"><div class="stat-top"><p>Collectors</p><span class="stat-icon blue">🚚</span></div><h2>{{ total_collectors }}</h2></div>
+    <div class="stat-card"><div class="stat-top"><p>Approved hubs</p><span class="stat-icon orange">🏭</span></div><h2>{{ total_hubs }}</h2><p class="stat-description">{{ pending_hubs }} awaiting approval</p></div>
+    <div class="stat-card"><div class="stat-top"><p>Pickup requests</p><span class="stat-icon green">▣</span></div><h2>{{ total_requests }}</h2><p class="stat-description">{{ open_requests }} open · {{ completed_requests }} completed</p></div>
+</section>
+<section class="stack">
+    <div class="requests-card">
+        <div class="card-heading"><div><h2>Latest requests</h2></div><a class="btn btn-light btn-small" href="{% url 'adminpanel:requests' %}">Monitor all</a></div>
+        {% if recent %}{% include 'ops/_request_table.html' with requests=recent link_url='adminpanel:request_detail' show_customer=True show_hub=True %}
+        {% else %}<div class="empty-state"><p>No requests yet.</p></div>{% endif %}
+    </div>
+    <div class="requests-card">
+        <div class="card-heading"><h2>Requests by status</h2></div>
+        {% for label, n in status_counts %}<div class="bar-row"><span>{{ label }}</span>
+            <div class="bar-track"><div class="bar-fill" style="width:{% if total_requests %}{% widthratio n total_requests 100 %}{% else %}0{% endif %}%"></div></div><strong>{{ n }}</strong></div>{% endfor %}
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,13 @@
+{% extends 'dashboard_base.html' %}
+{% block title %}Assigned Pickups{% endblock %}
+{% block content %}
+<section class="welcome-section"><div><p class="section-label">ASSIGNED PICKUPS</p><h1>My pickups</h1>
+    <p class="welcome-text">Pickups your hub has assigned to you.</p></div></section>
+<div class="filter-tabs">
+    {% for key, label, n in tabs %}<a href="?tab={{ key }}" class="{% if key == current_tab %}active{% endif %}">{{ label }}<span class="count-pill">{{ n }}</span></a>{% endfor %}
+</div>
+<div class="requests-card">
+    {% if requests %}{% include 'ops/_request_table.html' with link_url='collectors:pickup_detail' show_customer=True %}
+    {% else %}<div class="empty-state"><p>Nothing here.</p></div>{% endif %}
+</div>
+{% endblock %}

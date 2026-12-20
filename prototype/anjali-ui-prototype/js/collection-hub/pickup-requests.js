@@ -1,0 +1,1 @@
+hubPage('pickup-requests',()=>head('Pickups','Pickup requests','Approve or reject Sell and Donate requests sent to your hub.')+toolbar(['All statuses','Requested','Approved','Assigned','On the way','Collected','Submitted','Completed','Rejected'])+`<div class="card">${reqTable(hr())}</div>`);

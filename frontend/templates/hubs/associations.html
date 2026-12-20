@@ -1,0 +1,28 @@
+{% extends 'dashboard_base.html' %}
+{% block title %}Collector Requests{% endblock %}
+{% block content %}
+<section class="welcome-section"><div><p class="section-label">COLLECTOR REQUESTS</p><h1>Join requests</h1>
+    <p class="welcome-text">A collector can only log in and receive pickups after your approval.</p></div></section>
+<div class="requests-card" style="margin-bottom:20px">
+    <div class="card-heading"><h2>Waiting for approval</h2></div>
+    {% if pending %}
+    <div class="table-container"><table class="data-table">
+        <thead><tr><th>Collector</th><th>Phone</th><th>Vehicle</th><th>Requested</th><th></th></tr></thead><tbody>
+        {% for a in pending %}
+        <tr><td><strong>{{ a.collector.user.full_name }}</strong><br><span class="muted">{{ a.collector.user.email }}</span></td>
+            <td>{{ a.collector.user.phone }}</td><td>{{ a.collector.vehicle_no }}</td><td>{{ a.requested_at|date:"d M Y, h:i A" }}</td>
+            <td><div class="row-actions">
+                <form class="inline-form" method="post" action="{% url 'hubs:association_respond' a.association_id 'approve' %}">{% csrf_token %}<button class="btn btn-success btn-small">Approve</button></form>
+                <form class="inline-form" method="post" action="{% url 'hubs:association_respond' a.association_id 'reject' %}">{% csrf_token %}<button class="btn btn-danger btn-small">Reject</button></form></div></td></tr>
+        {% endfor %}</tbody></table></div>
+    {% else %}<div class="empty-state"><p>No pending collector requests.</p></div>{% endif %}
+</div>
+{% if answered %}
+<div class="requests-card"><div class="card-heading"><h2>Earlier decisions</h2></div>
+    <div class="table-container"><table class="data-table"><thead><tr><th>Collector</th><th>Decision</th><th>Answered</th></tr></thead><tbody>
+    {% for a in answered %}<tr><td>{{ a.collector.user.full_name }}</td>
+        <td><span class="badge badge-{{ a.association_status|lower }}">{{ a.get_association_status_display }}</span></td>
+        <td>{{ a.responded_at|date:"d M Y, h:i A" }}</td></tr>{% endfor %}
+    </tbody></table></div></div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,7 @@
+/* Administrator: shared helpers and actions */
+const ST=['Requested','Approved','Assigned','On the way','Collected','Submitted','Completed','Rejected'];
+const adminPage=(cur,fn)=>shell(fn);
+window.hubSt=act((id,ok)=>{H(id).st=ok?'Approved':'Rejected';toast(H(id).n+(ok?' approved':' rejected'))});
+window.userSt=act(id=>{const u=U(id);u.st=u.st==='Active'?'Inactive':'Active';toast(u.n+' '+(u.st==='Active'?'activated':'deactivated'))});
+window.matForm=n=>{const m=n?M(n):{n:'',mk:'',b:''};modal(n?'Edit rates · '+n:'Add material',`<label>Material name<input id="mn" value="${m.n}" ${n?'disabled':''}></label><div class="dl"><label>Market reference rate (₹/kg)<input id="mm" type="number" min="0" value="${m.mk}"></label><label>Company buying rate (₹/kg)<input id="mb" type="number" min="0" value="${m.b}"></label></div><p class="mu">Buying rates apply to every approved hub.</p>`,n?'Save rates':'Add material',()=>{const nm=g('mn').value.trim(),mk=+g('mm').value,b=+g('mb').value;if(!nm||!(mk>0)||!(b>0)){toast('Fill in the name and both rates');return false}if(!n&&S.materials.some(x=>x.n.toLowerCase()===nm.toLowerCase())){toast(nm+' already exists');return false}if(n){m.mk=mk;m.b=b}else S.materials.push({n:nm,mk,b});save();rerender();toast(n?'Rates saved':nm+' added')})};
+window.matDel=n=>modal('Remove '+n,`<p>Customers will no longer be able to request pickups for <b>${n}</b>.</p>`,'Remove material',()=>{S.materials=S.materials.filter(x=>x.n!==n);save();rerender();toast(n+' removed')});
