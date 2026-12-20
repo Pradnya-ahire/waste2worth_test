@@ -1,4 +1,3 @@
-
 """Project URL configuration."""
 
 from django.contrib import admin
@@ -8,8 +7,15 @@ from django.conf.urls.static import static
 
 urlpatterns = [
     path('django-admin/', admin.site.urls),
+
+    # Existing modules
     path('', include('accounts.urls')),
     path('customers/', include('customers.urls')),
+
+    # New modules
+    path('hubs/', include('hubs.urls')),
+    path('collectors/', include('collectors.urls')),
+    path('admin-panel/', include('adminpanel.urls')),
 ]
 
 # Serve uploaded media files during development
