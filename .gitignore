@@ -1,0 +1,18 @@
+# Virtual environment and Python cache
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Secrets and local databases (never commit these)
+.env
+db.sqlite3
+
+# Uploaded files (Module 2 scrap photos)
+media/
+
+# Editor / OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
